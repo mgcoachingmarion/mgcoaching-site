@@ -22,3 +22,4 @@ Les séances ont lieu en visioconférence, en français. Le premier échange est
 - [Mentions légales](https://mgcoaching.io/mentions-legales)
 - [Confidentialité](https://mgcoaching.io/confidentialite)
 - [Plan du site](https://mgcoaching.io/sitemap.xml)
+- [Version complète pour les assistants IA](https://mgcoaching.io/llms-full.txt)
