@@ -1,0 +1,186 @@
+/* MG.Coaching - rôles typographiques communs (uniformisation du 2026-12-17)
+   Titre de page : h1. Étiquette de section : .ch (+ .chn pour le numéro).
+   Titre de bloc : h2/h3/h4 .sub. Question : .q. Introduction : .lead. Citation mise en avant : .pull.
+   Texte : Nunito 17 px brun. Gras : strong (brun, 700). Surlignage des mots clés d'un témoignage : mark.
+   Orange clair #f19c46 : décoratif uniquement (numéros, traits, pastilles, boutons), jamais pour du texte lu.
+   Orange foncé #964f12 : texte (étiquettes, questions), contraste 4,8 sur le fond beige. */
+.lead{font-family:'Nunito',sans-serif;font-size:clamp(17px,1.6vw,19px);line-height:1.5;font-weight:400;letter-spacing:0;color:#4a2a16;text-transform:none}
+.lead strong{font-weight:700;color:inherit}
+.pull{font-family:'Prata',serif;font-size:clamp(19px,2vw,22px);line-height:1.4;font-weight:400;letter-spacing:0;color:#a1473e;text-transform:none}
+.pull strong{font-weight:400;color:#964f12}
+mark{background:rgba(241,156,70,.3);color:inherit;font-weight:inherit;padding:0 .12em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lk:hover{color:#964f12;border-bottom-color:#964f12}
+
+/* Titre de page (essai du 2026-12-17) : étiquette, h1 Prata avec mots surlignés, soleil ou photo ronde, accroche, boutons.
+   Variante .s = titre plus petit (lettres, pages longues, pages légales). */
+.rail.hero{position:relative;isolation:isolate;padding:calc(var(--space-8) * 1.8) 0 calc(var(--space-8) * 1.2)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-40px 0 -10px -14%;background:radial-gradient(ellipse closest-side at 40% 45%,rgba(251,238,219,.95),rgba(251,238,219,0))}
+.hero-sun{display:none;position:absolute;z-index:-1;right:0;top:calc(var(--space-8) * 1.1);width:clamp(96px,15vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#f8cfa0,#f19c46 62%,#e8883a);opacity:.92;box-shadow:0 30px 70px -30px rgba(241,156,70,.75)}
+.hero-sun.photo{display:block;width:clamp(130px,19vw,240px);opacity:1;background:#f19c46;box-shadow:0 0 0 7px rgba(241,156,70,.5),0 30px 60px -28px rgba(53,18,1,.45);overflow:hidden}
+.hero-sun.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.rail.hero:has(.hero-sun.photo){min-height:calc(var(--space-8) * 1.1 + clamp(130px,19vw,240px) + var(--space-6))}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 var(--space-4);font-family:'Prata',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#964f12}
+.hero-eyebrow::before{content:"";width:36px;height:2px;background:#f19c46;flex:none}
+.hero-h1{font-family:'Prata',serif;font-weight:400;text-transform:none;font-size:clamp(32px,5vw,60px);line-height:1.08;letter-spacing:-0.02em;color:#a1473e;margin:0;max-width:11.5em}
+.hero-h1.s{font-size:clamp(28px,4vw,44px);max-width:17em}
+.hero-h1 em{font-style:normal;white-space:nowrap;color:#964f12;background:linear-gradient(transparent 64%,rgba(241,156,70,.45) 64%);padding:0 .06em}
+.hero-lead{margin:var(--space-6) 0 0;max-width:30em;font-size:clamp(18px,1.9vw,21px)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6);margin-top:var(--space-6)}
+@media (max-width:720px){.hero{overflow-x:clip}.hero-sun{width:150px;top:auto;bottom:var(--space-2);right:-40px;opacity:.38}.rail.hero:has(.hero-sun.photo){min-height:0}.hero-sun.photo{position:static;display:block;z-index:auto;width:128px;margin-top:var(--space-6);opacity:1}}
+
+/* Le bandeau plein écran (100vw) dépasse de la moitié de la barre de défilement sous Windows : on coupe sans bloquer le header collant. */
+html,body{overflow-x:clip}
+
+/* Mon parcours : frise (.tl), pastilles (.pill), bandeau citation (.band) */
+.pill{display:inline-block;margin:0 0 var(--space-2);padding:3px 12px;border-radius:999px;background:#a1473e;color:#fbeedb;font-family:'Prata',serif;font-size:13px;letter-spacing:.04em;line-height:1.5}
+.band{margin:var(--space-8) 0;padding:clamp(22px,4vw,40px);border-radius:6px;background:#a1473e;color:#fbeedb;box-shadow:0 30px 60px -30px rgba(53,18,1,.5)}
+.band p{margin:0;max-width:28em;font-family:'Prata',serif;font-size:clamp(19px,2vw,24px);line-height:1.35;letter-spacing:-0.01em;color:#fbeedb;text-align:left;hyphens:manual}
+.band mark{background:linear-gradient(transparent 62%,rgba(241,156,70,.6) 62%);color:inherit;padding:0}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);position:relative}
+.tl::before{content:"";position:absolute;left:19px;right:19px;top:19px;height:2px;background:#f19c46}
+.tl-i{position:relative;min-width:0}
+.tl-n{position:relative;display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 0 var(--space-4);border-radius:50%;background:#a1473e;color:#fbeedb;font-family:'Prata',serif;font-size:18px;box-shadow:0 0 0 6px #f5e1c5}
+.tl-i h3{margin:0 0 var(--space-3)}
+@media (max-width:720px){.tl{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}.tl::before{left:19px;right:auto;top:19px;bottom:19px;width:2px;height:auto}.tl-i{padding-left:58px}.tl-n{position:absolute;left:0;top:0;margin:0}}
+.chap{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:var(--space-6);padding:var(--space-6) 0;border-top:1px solid rgba(161,71,62,.25)}
+.chap-n{display:block;line-height:0}
+.chap-l{display:block;margin-top:var(--space-2);font-family:'Prata',serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#964f12}
+.chap h3{margin:0 0 var(--space-3)}
+.chap p{font-size:17px;line-height:1.4;text-align:left;hyphens:manual;margin:0 0 var(--space-3)}
+.chap p:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0 0;padding:0;list-style:none}
+.chips li{padding:3px 14px;border-radius:999px;background:#f8e8d0;border:1px solid #f19c46;font-family:'Prata',serif;font-size:14px;color:#4a2a16}
+@media (max-width:720px){.chap{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}.chap-n{display:inline-block;vertical-align:middle;margin-right:12px}.chap-n svg{width:36px;height:36px}.chap-l{display:inline}}
+.pro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,var(--space-8));align-items:center}
+.pro-q{margin:0;padding:var(--space-2) 0 var(--space-2) var(--space-6);border-left:4px solid #f19c46;font-family:'Prata',serif;font-size:clamp(21px,2.3vw,28px);line-height:1.3;letter-spacing:-0.01em;color:#a1473e;text-align:left;hyphens:manual}
+.pro-t p{font-size:17px;line-height:1.4;text-align:left;hyphens:manual;margin:0 0 var(--space-4)}
+.pro-t p:last-child{margin-bottom:0}
+@media (max-width:720px){.pro{grid-template-columns:minmax(0,1fr)}}
+.frame{position:relative;align-self:start;min-width:0;padding:0 16px 16px 0;isolation:isolate}
+.frame::before{content:"";position:absolute;z-index:-1;left:16px;top:16px;right:0;bottom:0;border-radius:6px;background:#6b4632}
+
+/* Échangeons : cartes Instagram et podcast avec aperçu (2026-12-17) */
+.soc{display:block;padding:16px;border-radius:14px;background:#6b4632;color:#fbeedb;text-decoration:none;box-shadow:0 18px 36px -20px rgba(53,18,1,.4),0 6px 12px -8px rgba(53,18,1,.2);transition:transform .25s ease,box-shadow .25s ease}
+.soc:hover,.soc:focus-visible{transform:translateY(-3px);box-shadow:0 26px 44px -20px rgba(53,18,1,.5),0 8px 16px -8px rgba(53,18,1,.25)}
+.soc-visual{display:grid;gap:6px;border-radius:6px;overflow:hidden}
+.soc-visual.ig{grid-template-columns:1fr 1fr}
+.soc-visual img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.soc-row{display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-4)}
+.soc-ico{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#f19c46;color:#4a2a16}
+.soc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.soc-k{font-family:'Prata',serif;font-size:14px;color:#f8e8d0}
+.soc-v{font-size:clamp(16px,1.7vw,18px);line-height:1.3;font-weight:700;color:#fbeedb;overflow-wrap:anywhere}
+
+/* Accueil : liste de problématiques, bandeau de pastilles (2026-12-17) */
+.prob{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;max-width:var(--measure)}
+.prob a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0;border-top:1px solid rgba(161,71,62,.25);text-decoration:none;color:#4a2a16;font-size:17px;line-height:1.4;transition:transform .18s}
+.prob li:last-child a{border-bottom:1px solid rgba(161,71,62,.25)}
+.prob a:hover,.prob a:focus-visible{transform:translateX(6px)}
+.prob svg{display:block;width:28px;height:28px}
+.banner-img{display:block;width:100%;height:auto;aspect-ratio:16/6;object-fit:cover;object-position:center 55%;border-radius:6px;box-shadow:0 30px 60px -30px rgba(53,18,1,.4);filter:saturate(.82) contrast(.9) brightness(1.05)}
+@media (max-width:720px){.banner-img{aspect-ratio:4/3}}
+.frame.or::before{background:#f19c46}
+.band.fit{width:fit-content;max-width:100%;padding:var(--space-4) var(--space-6)}
+.prob .prow{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0;border-top:1px solid rgba(161,71,62,.25);color:#4a2a16;font-size:17px;line-height:1.4}
+.prob li:last-child .prow{border-bottom:1px solid rgba(161,71,62,.25)}
+.prob{margin-bottom:var(--space-6)}
+.chap.sm{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:var(--space-4);padding:var(--space-3) 0;align-items:center}
+.chap.sm .chap-n svg{width:34px;height:34px}
+.chap.sm .chap-l{margin-top:2px;font-size:11px}
+.chap.sm h3{font-size:18px;margin:0 0 2px}
+.chap.sm p{margin:0}
+@media (max-width:720px){.chap.sm{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}.chap.sm .chap-n svg{width:28px;height:28px}}
+.vidside{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:var(--space-6);align-items:center}
+.vidside .vidtxt{min-width:0}
+@media (max-width:900px){.vidside{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}.vidside .vidtxt{order:-1}}
+.books{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-6)}
+.books .pill{margin-bottom:var(--space-2)}
+.books p{margin:0;font-size:17px;line-height:1.4;text-align:left}
+
+/* Offres V2 (2026-12-17) */
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:0}
+.choose a{display:block;padding:var(--space-4) var(--space-6);border-radius:6px;background:#f8e8d0;color:#4a2a16;text-decoration:none;font-size:17px;line-height:1.4;box-shadow:0 18px 36px -24px rgba(53,18,1,.4);transition:transform .2s}
+.choose a:hover,.choose a:focus-visible{transform:translateY(-3px)}
+.choose b{display:block;margin-bottom:4px;font-family:'Prata',serif;font-weight:400;font-size:15px;color:#964f12}
+.offer{padding:var(--space-6) var(--space-6) var(--space-6);background:#f8e8d0;border-radius:6px;box-shadow:0 30px 60px -30px rgba(53,18,1,.38),0 10px 22px -12px rgba(53,18,1,.18)}
+.offer.main{border-top:3px solid #f19c46}
+.offer-tag{display:inline-block;margin:0 0 var(--space-2);font-family:'Prata',serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#964f12}
+.offer h3.offer-name{display:flex;align-items:flex-end;gap:var(--space-3);margin:0 0 var(--space-3);font-size:22px;line-height:1.1;letter-spacing:0;color:var(--color-accent-800)}
+.offer-h{margin:0 0 var(--space-3);font-family:'Prata',serif;font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-0.01em;color:#a1473e}
+.offer .lead{margin:0 0 var(--space-6)}
+.offer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8);margin-bottom:var(--space-6)}
+.offer h4.sub{margin:0 0 var(--space-3)}
+.offer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2);font-size:17px;line-height:1.4}
+.offer li{display:flex;gap:var(--space-3);text-align:left}
+.offer li::before{content:"";flex:none;width:7px;height:7px;margin-top:.52em;border-radius:50%;background:#f19c46}
+.offer-box{margin:0 0 var(--space-4);padding:var(--space-4) var(--space-6);border-radius:6px;background:#6b4632;color:#fbeedb}
+.offer-box h4.sub{color:#fbeedb;margin-bottom:var(--space-2)}
+.offer-box li::before{background:#f8d9a8}
+.offer-meta{margin:0 0 var(--space-4);font-size:15px;color:#4a2a16}
+.offer-foot{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+.offer-price{font-family:'Prata',serif;font-size:24px;color:var(--color-accent-800)}
+.offer-close{margin:var(--space-4) 0 0;font-family:'Prata',serif;font-size:19px;color:#a1473e}
+@media (max-width:720px){.choose,.offer-cols{grid-template-columns:minmax(0,1fr)}.offer-cols{gap:var(--space-6)}.offer{padding:var(--space-4)}}
+/* Offres sur fond marron (essai 2026-12-17) */
+.offer.dark{background:#a1473e;color:#fbeedb;box-shadow:0 30px 60px -30px rgba(53,18,1,.6)}
+.offer.dark.main{border-top-color:#f19c46}
+.offer.dark .offer-tag{color:#f8d9a8}
+.offer.dark h3.offer-name{color:#fbeedb !important}
+.offer.dark h3.offer-name img{mix-blend-mode:normal !important;background:#fbeedb}
+.offer.dark .offer-h{color:#f8d9a8}
+.offer.dark .lead{color:#fbeedb}
+.offer.dark h4.sub{color:#f8d9a8}
+.offer.dark ul,.offer.dark li,.offer.dark p,.offer.dark strong{color:#fbeedb}
+.offer.dark .offer-box{background:#7d332b}
+.offer.dark .offer-box h4.sub{color:#f8d9a8}
+.offer.dark .offer-meta{color:#fbeedb}
+.offer.dark .offer-price{color:#f8d9a8}
+
+/* Accompagnements : harmonie polices et couleurs (2026-12-17) */
+.t-h{font-family:'Prata',serif;font-size:19px;line-height:1.3;color:#a1473e;margin:0 0 var(--space-2);text-wrap:balance}
+.t-p{font-family:'Nunito',sans-serif;font-weight:400;font-size:17px;line-height:1.4;font-style:italic;color:#4a2a16;text-align:left;hyphens:manual;margin:0 0 var(--space-2)}
+.t-p mark{font-style:italic}
+.offer h3.offer-name{font-family:'Lexend Exa',sans-serif;font-weight:600;font-size:24px;letter-spacing:.03em;text-transform:uppercase}
+.offer .offer-price{font-family:'Lexend Exa',sans-serif;font-weight:600;font-size:22px;letter-spacing:.02em}
+.offer .offer-meta{font-size:17px}
+.offer .offer-tag{font-size:12px}
+.choose b{font-size:16px}
+.sub.step{font-weight:400;font-size:21px;line-height:1.3}
+.offer .offer-h,.offer .lead{text-align:left;hyphens:manual}
+.offer.dark li::before{background:#f8d9a8}
+.dot{flex:none;width:7px;height:7px;margin-top:.52em;border-radius:50%;background:#f19c46}
+
+/* Témoignages : mur de phrases clés dépliables (2026-12-17) */
+.tm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-8);align-items:start}
+.tm summary{font-size:inherit;align-items:center}
+.tm summary .t-h{margin:0;text-align:left}
+.tm-b{padding-top:var(--space-3)}
+.tm-b .t-p{margin:0 0 var(--space-2)}
+.t-f{margin:0;font-size:15px;color:#4a2a16}
+@media (max-width:720px){.tm-grid{grid-template-columns:minmax(0,1fr)}}
+/* Titres d'offre mis en avant : bloc orange façon visuels Instagram (2026-12-17) */
+.offer.dark h3.offer-name{display:inline-flex;align-self:flex-start;background:#fbeedb;color:#a1473e !important;padding:8px 18px;border-radius:4px;font-size:26px;line-height:1.1;box-shadow:6px 6px 0 #7d332b;margin:0 0 var(--space-6)}
+@media (max-width:720px){.offer.dark h3.offer-name{font-size:22px;padding:6px 14px}}
+/* Encart « Vous repartez avec » en beige (2026-12-17) */
+.offer.dark .offer-box{background:#fbeedb}
+.offer.dark .offer-box h4.sub{color:#a1473e}
+.offer.dark .offer-box ul,.offer.dark .offer-box li,.offer.dark .offer-box li span{color:#4a2a16}
+.offer.dark .offer-box li::before{background:#f19c46}
+#temoignages,#offres{scroll-margin-top:90px}
+
+/* Accueil 01 : reconnaissance en scènes courtes (2026-12-17) */
+.recog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-8);align-items:start}
+.recog-h{font-family:'Prata',serif;font-weight:400;text-transform:none;letter-spacing:normal;font-size:clamp(26px,3.2vw,38px);line-height:1.15;color:#a1473e;margin:0;text-wrap:balance}
+.recog-h em{font-style:normal;background:linear-gradient(transparent 62%,rgba(241,156,70,.45) 62%)}
+.recog-l{list-style:none;margin:0;padding:0}
+.recog-l li{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-2) 0;font-size:17px;line-height:1.4;color:#4a2a16}
+.recog-l li:last-child{border-bottom:0}
+.recog-l .dot{margin-top:.52em}
+@media (max-width:900px){.recog{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}}
+
+/* Piste A : constat en une colonne, tout sur le même axe (2026-12-17) */
+.sec.sep{margin-top:var(--space-6)}
+.recog{grid-template-columns:minmax(0,1fr);gap:var(--space-4);max-width:732px}
+.recog-h{font-size:clamp(24px,2.6vw,30px);line-height:1.25}
+.recog-h em{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (min-width:640px){.recog-h em{white-space:nowrap}}

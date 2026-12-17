@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /SEO -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://mgcoaching.io/#mgcoaching","name":"MG.Coaching","url":"https://mgcoaching.io/","logo":"https://mgcoaching.io/logo-mgcoaching.png","image":"https://mgcoaching.io/og-image.jpg","email":"contact@mgcoaching.io","description":"Coaching émotions et mindset en visio. Marion Génot accompagne les femmes actives dont le cerveau chauffe et dont les émotions débordent à casser leurs schémas, retrouver des outils concrets et reprendre leur juste place.","areaServed":{"@type":"Country","name":"France"},"availableLanguage":"fr","sameAs":["https://www.instagram.com/mg.coaching.marion/","https://substack.com/@marionmgcoaching"],"founder":{"@id":"https://mgcoaching.io/#marion"}},{"@type":"Person","@id":"https://mgcoaching.io/#marion","name":"Marion Génot","jobTitle":"Coach émotions et mindset","url":"https://mgcoaching.io/mon-parcours","image":"https://mgcoaching.io/uploads/portrait-accueil.jpg","alumniOf":[{"@type":"CollegeOrUniversity","name":"NEOMA Business School"},{"@type":"EducationalOrganization","name":"École de Coaching Holistique"}],"worksFor":{"@id":"https://mgcoaching.io/#mgcoaching"}},{"@type":"WebSite","@id":"https://mgcoaching.io/#website","name":"MG.Coaching","url":"https://mgcoaching.io/","inLanguage":"fr-FR","publisher":{"@id":"https://mgcoaching.io/#mgcoaching"}},{"@type":"CollectionPage","@id":"https://mgcoaching.io/cahiers#webpage","url":"https://mgcoaching.io/cahiers","name":"Cahiers d'exercices de coaching gratuits | MG.Coaching","description":"Des cahiers d'exercices de coaching gratuits, à faire chez vous et à votre rythme. Indiquez votre e-mail, le cahier vous est envoyé.","inLanguage":"fr-FR","isPartOf":{"@id":"https://mgcoaching.io/#website"},"about":{"@id":"https://mgcoaching.io/#mgcoaching"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://mgcoaching.io/#mgcoaching","name":"MG.Coaching","url":"https://mgcoaching.io/","logo":"https://mgcoaching.io/logo-mgcoaching.png","image":"https://mgcoaching.io/og-image.jpg","email":"contact@mgcoaching.io","description":"Coach émotions & mindset en visio. Marion Génot accompagne les femmes actives à briser les schémas de ruminations mentales et émotionnelles.","areaServed":{"@type":"Country","name":"France"},"availableLanguage":"fr","sameAs":["https://www.instagram.com/mg.coaching.marion/","https://substack.com/@marionmgcoaching"],"founder":{"@id":"https://mgcoaching.io/#marion"}},{"@type":"Person","@id":"https://mgcoaching.io/#marion","name":"Marion Génot","jobTitle":"Coach émotions & mindset","url":"https://mgcoaching.io/mon-parcours","image":"https://mgcoaching.io/uploads/portrait-accueil.jpg","alumniOf":[{"@type":"CollegeOrUniversity","name":"NEOMA Business School"},{"@type":"EducationalOrganization","name":"École de Coaching Holistique"}],"worksFor":{"@id":"https://mgcoaching.io/#mgcoaching"}},{"@type":"WebSite","@id":"https://mgcoaching.io/#website","name":"MG.Coaching","url":"https://mgcoaching.io/","inLanguage":"fr-FR","publisher":{"@id":"https://mgcoaching.io/#mgcoaching"}},{"@type":"CollectionPage","@id":"https://mgcoaching.io/cahiers#webpage","url":"https://mgcoaching.io/cahiers","name":"Cahiers d'exercices de coaching gratuits | MG.Coaching","description":"Des cahiers d'exercices de coaching gratuits, à faire chez vous et à votre rythme. Indiquez votre e-mail, le cahier vous est envoyé.","inLanguage":"fr-FR","isPartOf":{"@id":"https://mgcoaching.io/#website"},"about":{"@id":"https://mgcoaching.io/#mgcoaching"}}]}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -34,6 +34,7 @@
 <helmet>
 <link rel="stylesheet" href="/_ds/broadsheet-cfa175fd-aa68-4274-9afd-873f9a1925e0/styles.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css">
 <script src="/_ds/broadsheet-cfa175fd-aa68-4274-9afd-873f9a1925e0/_ds_bundle.js"></script>
 <style>
   @media (max-width:900px){
@@ -46,7 +47,7 @@
     .navtoggle-cb:checked ~ .hdrnav{max-height:80vh;opacity:1;pointer-events:auto;padding:var(--space-2) var(--space-6) var(--space-4) !important}
     .navtoggle-cb:checked ~ .navscrim{display:block !important;position:fixed;inset:0;z-index:-1;cursor:default}
   }
-  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(8px);transition:opacity .35s ease-out,transform .35s ease-out}.rv.in{opacity:1;transform:none}}
   .btn{border-radius:6px}
   /*lh*/body,p,li,dd,blockquote,figcaption{line-height:1.4}
   :root{
@@ -88,13 +89,13 @@
 
   body,p,li,td,th,label,summary,input,textarea,button,.btn{font-family:'Nunito',sans-serif}
   h1,h2,h3,h4{font-family:'Lexend Exa',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0;color:#a1473e}
-  .lead,.sub{font-family:'Prata',serif;color:#a1473e}
+  .sub{font-family:'Prata',serif;color:#a1473e}
   .sub{text-transform:none}
   .sub.cta{font-family:'Prata',serif !important;font-size:clamp(22px,2.6vw,32px) !important;line-height:1.2 !important;font-weight:400 !important;letter-spacing:-0.01em !important;white-space:normal !important}
-  .lead,.sub:not(.cta):not(.step){font-size:clamp(18px,1.8vw,21px) !important;line-height:1.4 !important;font-weight:400 !important;letter-spacing:0 !important}
+  .sub:not(.cta):not(.step){font-size:clamp(18px,1.8vw,21px) !important;line-height:1.4 !important;font-weight:400 !important;letter-spacing:0 !important}
   .btn-primary{background:#f19c46;border-color:#f19c46;color:#4a2a16}
   .btn-primary:hover{background:#e08a30;border-color:#e08a30;color:#4a2a16}
-  .accent{color:#b5611a}
+  .accent{color:#964f12}
   body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}
   a{color:inherit;text-decoration:none}
   p,li{text-align:justify;hyphens:manual}
@@ -102,8 +103,8 @@
   .navlink{font-size:15px;color:var(--color-neutral-800)}
   .navlink:hover{color:var(--color-accent-700)}
   .lk{color:var(--color-accent-700);border-bottom:1px solid var(--color-accent-700)}
-  .lk:hover{color:var(--color-accent-2-700);border-bottom-color:var(--color-accent-2-700)}
-  .ch{font-family:'Prata',serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#b5611a}
+  .lk:hover{color:#964f12;border-bottom-color:#964f12}
+  .ch{font-family:'Prata',serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#964f12}
   .chn{font-family:'Prata',serif;font-size:34px;line-height:1;letter-spacing:0;color:#f19c46;display:block;margin-bottom:6px}
   .sec{padding-bottom:calc(var(--space-8) * 1.6);display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:var(--space-8)}
   .rail{margin-left:calc(7em + var(--space-8))}
@@ -131,9 +132,10 @@
   .cahier-cover-txt::before{content:"";position:absolute;top:var(--space-6);right:var(--space-6);width:46px;height:46px;border-radius:50%;background:#f19c46;opacity:.9}
   .cahier-cover-txt span{font-family:'Prata',serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f6c391;margin-bottom:6px}
   .cahier-cover-txt strong{font-family:'Prata',serif;font-weight:400;font-size:clamp(22px,2.2vw,26px);line-height:1.15}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .cahier-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-6);flex:1}
   .cahier-badge{font-family:'Lexend Exa',sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#f3ddd6;color:#a1473e}
-  .cahier h2{font-size:17px;line-height:1.3;margin:0}
+  .cahier h2{font-family:'Prata',serif;font-size:21px;font-weight:400;text-transform:none;line-height:1.3;margin:0}
   .cahier p{font-size:16px;line-height:1.4;margin:0;text-align:left;flex:1}
   .cahier .btn{margin-top:var(--space-2);cursor:pointer}
   .cahiers-msg{font-size:16px;color:var(--color-neutral-700);margin:0}
@@ -181,9 +183,10 @@
     <input type="checkbox" id="navtoggle" class="navtoggle-cb" style="display:none">
     <label for="navtoggle" class="navtoggle-btn" style="display:none;flex-direction:column;gap:5px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Menu</span><span style="display:block;width:22px;height:2px;background:var(--color-text)"></span><span style="display:block;width:22px;height:2px;background:var(--color-text)"></span><span style="display:block;width:22px;height:2px;background:var(--color-text)"></span></label>
     <nav class="hdrnav" style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
+      <a class="navlink" href="/">Accueil</a>
       <a class="navlink" href="/accompagnements">Accompagnements</a>
       <a class="navlink" href="/mon-parcours">Mon parcours</a>
-      <a class="navlink" href="/ou-en-etes-vous">Où en êtes-vous</a>
+      <a class="navlink" href="/faq">FAQ</a>
       <a class="navlink" href="/cahiers" style="color:var(--color-accent-700)">Cahiers</a>
       <a class="navlink" href="/echangeons">Échangeons</a>
       <a class="btn btn-primary" data-umami-event="Prise de RDV" data-umami-event-bouton="Premier appel offert (menu)" href="https://calendar.app.google/jazUjCmCZjvVK4sN6" target="_blank" rel="noopener" style="text-decoration:none">Premier appel offert</a>
@@ -193,25 +196,47 @@
   </header>
 <main>
 
-  <section class="rail" style="padding:calc(var(--space-8) * 1.8) 0 var(--space-8)">
-    <div class="ch" style="margin-bottom:var(--space-3)">Ressources gratuites de coaching</div>
-    <h1 style="font-size:clamp(24px,3.4vw,40px);line-height:1.1;margin:0 0 var(--space-6);letter-spacing:-0.01em">Les cahiers</h1>
-    <p class="lead" style="margin:0;max-width:640px;text-align:left">Des cahiers d'exercices à faire chez vous, à votre rythme, pour mettre des mots sur ce qui se joue et avancer d'un pas. Ils sont gratuits : indiquez votre adresse e-mail, le cahier vous est envoyé.</p>
+  <section class="rail hero">
+    <p class="hero-eyebrow">Ressources gratuites de coaching</p>
+    <h1 class="hero-h1">Les <em>cahiers</em></h1>
   </section>
 
   <section class="sec">
     <div class="ch"><span class="chn">01</span>À recevoir</div>
     <div style="min-width:0">
+      <p style="font-size:17px;line-height:1.4;margin:0 0 var(--space-6)">Des cahiers d'exercices à faire chez vous, à votre rythme, pour mettre des mots sur ce qui se joue et avancer d'un pas. Ils sont gratuits : indiquez votre adresse e-mail, le cahier vous est envoyé.</p>
       <div class="cahiers-grid" id="cahiers-grid" aria-live="polite"></div>
       <noscript><p class="cahiers-msg">Les cahiers s'affichent avec JavaScript activé. Vous pouvez aussi écrire à contact@mgcoaching.io.</p></noscript>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="ch"><span class="chn">02</span>Et ensuite</div>
+  <section class="sec" id="lettres">
+    <div class="ch"><span class="chn">02</span>Les lettres</div>
     <div style="min-width:0">
-      <p style="font-size:17px;line-height:1.4;margin:0 0 var(--space-6)">Un cahier ouvre des pistes. Si la méthodologie vous parle et que vous souhaitez aller plus loin, mon premier appel de trente minutes est offert.</p>
-      <a class="btn btn-primary" data-umami-event="Prise de RDV" data-umami-event-bouton="Premier appel offert (Cahiers)" href="https://calendar.app.google/jazUjCmCZjvVK4sN6" target="_blank" rel="noopener" style="text-decoration:none">Choisir un créneau</a>
+      <p style="font-size:17px;line-height:1.4;margin:0 0 var(--space-6)">Chaque mois, ma lettre «&nbsp;Ce qui revient toujours&nbsp;» : des décryptages, des idées et des actions pour traverser vos tempêtes, par vous-même. Les lettres déjà parues se lisent ici, en pages entières.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--space-6)">
+      <a href="/journal/ce-qui-revient-toujours-3" aria-label="Lire la lettre n°3 : Pourquoi le changement fait-il si peur ?" style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);background:#fbeedb;border-radius:14px;text-decoration:none;color:inherit;box-shadow:0 18px 36px -20px rgba(53,18,1,0.35),0 6px 12px -8px rgba(53,18,1,0.18);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-3px);box-shadow:0 26px 44px -20px rgba(53,18,1,0.42),0 8px 16px -8px rgba(53,18,1,0.22)">
+        <span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#a1473e;color:#fbeedb;box-shadow:0 8px 16px -8px rgba(161,71,62,0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"></path><path d="M12 6.5V19.5"></path></svg></span>
+        <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <span style="font-family:'Prata',serif;font-size:14px;color:#964f12">Lettre n°3 - 15 décembre 2026</span>
+          <span style="font-size:clamp(16px,1.7vw,19px);line-height:1.3;color:var(--color-accent-700);overflow-wrap:anywhere">Pourquoi le changement fait-il si peur&nbsp;?</span>
+        </span>
+      </a>
+      <a href="/journal/ce-qui-revient-toujours-2" aria-label="Lire la lettre n°2 : Qui êtes-vous, sans vos étiquettes ?" style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);background:#fbeedb;border-radius:14px;text-decoration:none;color:inherit;box-shadow:0 18px 36px -20px rgba(53,18,1,0.35),0 6px 12px -8px rgba(53,18,1,0.18);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-3px);box-shadow:0 26px 44px -20px rgba(53,18,1,0.42),0 8px 16px -8px rgba(53,18,1,0.22)">
+        <span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#a1473e;color:#fbeedb;box-shadow:0 8px 16px -8px rgba(161,71,62,0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"></path><path d="M12 6.5V19.5"></path></svg></span>
+        <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <span style="font-family:'Prata',serif;font-size:14px;color:#964f12">Lettre n°2 - 9 novembre 2026</span>
+          <span style="font-size:clamp(16px,1.7vw,19px);line-height:1.3;color:var(--color-accent-700);overflow-wrap:anywhere">Qui êtes-vous, sans vos étiquettes&nbsp;?</span>
+        </span>
+      </a>
+      <a href="/journal/ce-qui-revient-toujours-1" aria-label="Lire la lettre n°1 : Pourquoi comprendre ne suffit pas" style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);background:#fbeedb;border-radius:14px;text-decoration:none;color:inherit;box-shadow:0 18px 36px -20px rgba(53,18,1,0.35),0 6px 12px -8px rgba(53,18,1,0.18);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-3px);box-shadow:0 26px 44px -20px rgba(53,18,1,0.42),0 8px 16px -8px rgba(53,18,1,0.22)">
+        <span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#a1473e;color:#fbeedb;box-shadow:0 8px 16px -8px rgba(161,71,62,0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"></path><path d="M12 6.5V19.5"></path></svg></span>
+        <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <span style="font-family:'Prata',serif;font-size:14px;color:#964f12">Lettre n°1 - 5 octobre 2026</span>
+          <span style="font-size:clamp(16px,1.7vw,19px);line-height:1.3;color:var(--color-accent-700);overflow-wrap:anywhere">Pourquoi comprendre ne suffit pas</span>
+        </span>
+      </a>
+      </div>
     </div>
   </section>
 
@@ -262,11 +287,11 @@ class Component extends DCLogic {
       lastY = y;
     };
     window.addEventListener('scroll', this._hdrScroll, { passive: true });
-    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 0.92) el.classList.add('in'); }); };
+    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 1.2) el.classList.add('in'); }); };
     this._rv = reveal;
     document.querySelectorAll('#dc-root section, #dc-root blockquote').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('rv'); });
     window.addEventListener('scroll', reveal, { passive: true }); document.addEventListener('scroll', reveal, { passive: true, capture: true });
-    reveal(); this._rvT = setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')), 4000);
+    reveal(); this._rvT = setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')), 1500);
     this.cahiers();
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._hdrScroll); window.removeEventListener('scroll', this._rv); document.removeEventListener('scroll', this._rv, true); clearTimeout(this._rvT); }
@@ -311,7 +336,7 @@ class Component extends DCLogic {
       }
       const body = el('div', 'cahier-body');
       body.appendChild(el('span', 'cahier-badge', FORMATS[c.format] || c.format));
-      body.appendChild(el('h2', '', c.titre));
+      body.appendChild(el('h2', c.couverture ? 'sr-only' : '', c.titre)); // le titre est déjà sur la couverture : masqué à l'écran, gardé pour les lecteurs d'écran
       body.appendChild(el('p', '', c.description));
       const b = el('button', 'btn btn-primary', c.bouton || 'Recevoir le cahier');
       b.type = 'button';
