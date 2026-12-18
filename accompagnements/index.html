@@ -48,7 +48,7 @@
     .navtoggle-cb:checked ~ .navscrim{display:block !important;position:fixed;inset:0;z-index:-1;cursor:default}
   }
   .btn{border-radius:6px}
-  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(8px);transition:opacity .35s ease-out,transform .35s ease-out}.rv.in{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease-out,transform .7s ease-out}.rv.in{opacity:1;transform:none}}
   /*lh*/body,p,li,dd,blockquote,figcaption{line-height:1.4}
   :root{
     --measure:403px;
@@ -392,11 +392,11 @@ class Component extends DCLogic {
     this.tryOpenFaqHash(30);
     this._onHashChange = () => this.tryOpenFaqHash(30);
     window.addEventListener('hashchange', this._onHashChange);
-    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 1.2) el.classList.add('in'); }); };
+    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 0.92) el.classList.add('in'); }); };
     this._rv = reveal;
-    document.querySelectorAll('#dc-root section, #dc-root blockquote').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('rv'); });
+    document.querySelectorAll('#dc-root main h2, #dc-root main h3, #dc-root main p, #dc-root main li, #dc-root main blockquote, #dc-root main .tm, #dc-root main .offer, #dc-root main figure, #dc-root main .frame').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight * 0.92 && !el.parentElement.closest('.rv')) el.classList.add('rv'); });
     window.addEventListener('scroll', reveal, { passive: true }); document.addEventListener('scroll', reveal, { passive: true, capture: true });
-    reveal(); this._rvT = setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')), 1500);
+    reveal();
     { const tm = Array.from(document.querySelectorAll('details.tm')); if (tm[0]) tm[0].open = true; tm.forEach(d => d.addEventListener('toggle', () => { if (d.open) tm.forEach(o => { if (o !== d) o.open = false; }); })); }
     this.syncHeight('tAll');
     // La hauteur du cadre suit le témoignage affiché, y compris quand son texte se recale (polices chargées, largeur qui change)

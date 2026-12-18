@@ -49,7 +49,7 @@
     .navtoggle-cb:checked ~ .navscrim{display:block !important;position:fixed;inset:0;z-index:-1;cursor:default}
   }
   .btn{border-radius:6px}
-  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(8px);transition:opacity .35s ease-out,transform .35s ease-out}.rv.in{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease-out,transform .7s ease-out}.rv.in{opacity:1;transform:none}}
   .pill{white-space:normal !important;flex:0 1 auto !important;text-wrap:balance}
   /*lh*/body,p,li,dd,blockquote,figcaption{line-height:1.4}
   @media (min-width:721px){.h1l{white-space:nowrap}}
@@ -300,11 +300,11 @@ class Component extends DCLogic {
       lastY = y;
     };
     window.addEventListener('scroll', this._hdrScroll, { passive: true });
-    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 1.2) el.classList.add('in'); }); };
+    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 0.92) el.classList.add('in'); }); };
     this._rv = reveal;
-    document.querySelectorAll('#dc-root section, #dc-root blockquote').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('rv'); });
+    document.querySelectorAll('#dc-root main h2, #dc-root main h3, #dc-root main p, #dc-root main li, #dc-root main blockquote, #dc-root main .tm, #dc-root main .offer, #dc-root main figure, #dc-root main .frame').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight * 0.92 && !el.parentElement.closest('.rv')) el.classList.add('rv'); });
     window.addEventListener('scroll', reveal, { passive: true }); document.addEventListener('scroll', reveal, { passive: true, capture: true });
-    reveal(); this._rvT = setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')), 1500);
+    reveal();
     // Vidéo : remplace l'aperçu par le lecteur de la vidéo au premier clic
     document.querySelectorAll('.vidplay').forEach(b => b.addEventListener('click', () => {
       const v = document.createElement('video');
