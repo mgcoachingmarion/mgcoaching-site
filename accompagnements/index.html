@@ -123,8 +123,8 @@
   summary{list-style:none;cursor:pointer;font-size:15.5px;line-height:1.4;display:flex;justify-content:space-between;gap:var(--space-4)}
   summary::-webkit-details-marker{display:none}
   summary:hover{color:var(--color-accent-700)}
-  summary::after{content:"+";color:var(--color-accent-700);font-size:20px;line-height:1}
-  details[open] summary::after{content:"–"}
+  summary::after{content:"";flex:none;align-self:flex-start;width:9px;height:9px;margin:.4em 4px 0 0;border:solid #964f12;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+  details[open] summary::after{transform:rotate(-135deg);margin-top:.75em}
   details p{font-size:17px;line-height:1.4;margin:var(--space-3) 0 0;max-width:none;color:var(--color-neutral-800)}
 
   @media (max-width:900px){
@@ -291,7 +291,7 @@
     <div style="min-width:0">
       <h2 class="sub" style="font-size:clamp(22px,2.4vw,28px);margin:0 0 var(--space-6);letter-spacing:-0.015em">Avis&nbsp;: qu'en disent les coachées&nbsp;?</h2>
       <div style="margin-bottom:var(--space-4);border-top:3px solid #a1473e;background:#f8e8d0;border-radius:4px;padding:var(--space-8) clamp(14px,4vw,var(--space-6));box-shadow:0 30px 60px -30px rgba(53,18,1,0.38),0 10px 22px -12px rgba(53,18,1,0.18)">
-      <p style="margin:0 0 var(--space-4);font-size:15px;color:#4a2a16">Cliquez sur une phrase pour lire le témoignage en entier.</p>
+      <p style="margin:0 0 var(--space-4);font-size:15px;color:#4a2a16;text-align:left"><strong>Cliquez sur une phrase pour lire le témoignage en entier.</strong></p>
       <div class="tm-grid">
         <details class="tm"><summary><span class="t-h">« Effets positifs du coaching en si peu de temps »</span></summary><div class="tm-b"><p class="t-p">« Je suis impressionnée par les <mark>effets positifs du coaching en si peu de temps</mark>. Je n'aurais jamais pensé que cet espace serait si efficace. Marion est pleine de ressources et a su m'aider à <mark>(re)mobiliser les miennes</mark>. J'ai apprécié son sens de l'observation et de l'analyse. Les échanges ont été respectueux et les thèmes ont été abordés avec <mark>grande bienveillance</mark>. Ce coaching <mark>a réveillé une partie de moi</mark> et je compte bien m'en servir pour m'ouvrir à de nouveaux horizons. »</p><p class="t-f">Lucille - 30 ans</p></div></details>
         <details class="tm"><summary><span class="t-h">« Une vraie révélation en quelques séances »</span></summary><div class="tm-b"><p class="t-p">« Le coaching a été pour moi une vraie révélation. Je suis impressionnée par tout ce que cet espace d'écoute et d'échange a pu faire émerger. Il m'a aidée à <mark>mieux comprendre qui je suis</mark>, à m'affirmer, à prendre ma juste place et surtout à passer à l'action. J'ai particulièrement apprécié cette <mark>écoute sincère</mark>, cette capacité à lire entre les mots et parfois entre les maux, mais aussi l'impulsion donnée au bon moment pour avancer. Les outils concrets transmis au fil des séances sont également très utiles au quotidien et pour la suite. Ce coaching m'a permis de <mark>retrouver confiance dans mes choix</mark> et de me remettre en mouvement. »</p><p class="t-f">Géraldine - 40 ans</p></div></details>

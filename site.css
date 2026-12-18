@@ -19,14 +19,15 @@ mark{background:rgba(241,156,70,.3);color:inherit;font-weight:inherit;padding:0 
 .hero-sun.photo{display:block;width:clamp(130px,19vw,240px);opacity:1;background:#f19c46;box-shadow:0 0 0 7px rgba(241,156,70,.5),0 30px 60px -28px rgba(53,18,1,.45);overflow:hidden}
 .hero-sun.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .rail.hero:has(.hero-sun.photo){min-height:calc(var(--space-8) * 1.1 + clamp(130px,19vw,240px) + var(--space-6))}
-.hero-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 var(--space-4);font-family:'Prata',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#964f12}
+.rail.hero:has(.hero-sun.photo) .hero-eyebrow,.rail.hero:has(.hero-sun.photo) .hero-lead{max-width:calc(100% - clamp(130px,19vw,240px) - var(--space-4))}
+.hero-eyebrow{text-align:left;display:flex;align-items:center;gap:12px;margin:0 0 var(--space-4);font-family:'Prata',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#964f12}
 .hero-eyebrow::before{content:"";width:36px;height:2px;background:#f19c46;flex:none}
 .hero-h1{font-family:'Prata',serif;font-weight:400;text-transform:none;font-size:clamp(32px,5vw,60px);line-height:1.08;letter-spacing:-0.02em;color:#a1473e;margin:0;max-width:11.5em}
 .hero-h1.s{font-size:clamp(28px,4vw,44px);max-width:17em}
 .hero-h1 em{font-style:normal;white-space:nowrap;color:#964f12;background:linear-gradient(transparent 64%,rgba(241,156,70,.45) 64%);padding:0 .06em}
 .hero-lead{margin:var(--space-6) 0 0;max-width:30em;font-size:clamp(18px,1.9vw,21px)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6);margin-top:var(--space-6)}
-@media (max-width:720px){.hero{overflow-x:clip}.hero-sun{width:150px;top:auto;bottom:var(--space-2);right:-40px;opacity:.38}.rail.hero:has(.hero-sun.photo){min-height:0}.hero-sun.photo{position:static;display:block;z-index:auto;width:128px;margin-top:var(--space-6);opacity:1}}
+@media (max-width:720px){.hero{overflow-x:clip}.hero-sun{width:150px;top:auto;bottom:var(--space-2);right:-40px;opacity:.38}.rail.hero:has(.hero-sun.photo){min-height:0}.rail.hero:has(.hero-sun.photo) .hero-eyebrow,.rail.hero:has(.hero-sun.photo) .hero-lead{max-width:none}.hero-sun.photo{position:static;display:block;z-index:auto;width:128px;margin-top:var(--space-6);opacity:1}}
 
 /* Le bandeau plein écran (100vw) dépasse de la moitié de la barre de défilement sous Windows : on coupe sans bloquer le header collant. */
 html,body{overflow-x:clip}

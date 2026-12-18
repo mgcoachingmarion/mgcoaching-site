@@ -132,8 +132,8 @@
   .transcript summary{list-style:none;cursor:pointer;font-size:15.5px;line-height:1.4;display:flex;justify-content:space-between;gap:var(--space-4)}
   .transcript summary::-webkit-details-marker{display:none}
   .transcript summary:hover{color:var(--color-accent-700)}
-  .transcript summary::after{content:"+";color:var(--color-accent-700);font-size:20px;line-height:1}
-  .transcript[open] summary::after{content:"–"}
+  .transcript summary::after{content:"";flex:none;align-self:flex-start;width:9px;height:9px;margin:.4em 4px 0 0;border:solid #964f12;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+  .transcript[open] summary::after{transform:rotate(-135deg);margin-top:.75em}
   .transcript p{font-size:17px;line-height:1.4;margin:var(--space-3) 0 0;color:var(--color-neutral-800);text-align:left}
   @media (max-width:900px){.vidwrap{padding:16px !important}.vidbox{max-width:none !important}
     .m-h1{font-size:22px !important;line-height:1.25 !important}
