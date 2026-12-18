@@ -47,7 +47,7 @@
     .navtoggle-cb:checked ~ .hdrnav{max-height:80vh;opacity:1;pointer-events:auto;padding:var(--space-2) var(--space-6) var(--space-4) !important}
     .navtoggle-cb:checked ~ .navscrim{display:block !important;position:fixed;inset:0;z-index:-1;cursor:default}
   }
-  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease-out,transform .7s ease-out}.rv.in{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(12px);transition:opacity .4s ease-out,transform .4s ease-out}.rv.in{opacity:1;transform:none}}
   .btn{border-radius:6px}
   /*lh*/body,p,li,dd,blockquote,figcaption{line-height:1.4}
   :root{
@@ -264,9 +264,9 @@ class Component extends DCLogic {
     this.tryOpenFaqHash(30);
     this._onHashChange = () => this.tryOpenFaqHash(30);
     window.addEventListener('hashchange', this._onHashChange);
-    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 0.92) el.classList.add('in'); }); };
+    const reveal = () => { const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < h * 1.05) el.classList.add('in'); }); };
     this._rv = reveal;
-    document.querySelectorAll('#dc-root main h2, #dc-root main h3, #dc-root main p, #dc-root main li, #dc-root main blockquote, #dc-root main .tm, #dc-root main .offer, #dc-root main figure, #dc-root main .frame').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight * 0.92 && !el.parentElement.closest('.rv')) el.classList.add('rv'); });
+    document.querySelectorAll('#dc-root main h2, #dc-root main h3, #dc-root main p, #dc-root main li, #dc-root main blockquote, #dc-root main .tm, #dc-root main .offer, #dc-root main figure, #dc-root main .frame').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight * 1.05 && !el.parentElement.closest('.rv')) el.classList.add('rv'); });
     window.addEventListener('scroll', reveal, { passive: true }); document.addEventListener('scroll', reveal, { passive: true, capture: true });
     reveal();
   }
