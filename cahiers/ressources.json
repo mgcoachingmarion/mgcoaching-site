@@ -4,7 +4,7 @@
     "titre": "Découvrez votre portrait robot du moment : savoir où vous en êtes",
     "description": "Un quiz de 5 minutes pour savoir où vous en êtes. Vous recevez ensuite votre portrait robot complet, un exercice à faire chez vous et la suite possible, par e-mail.",
     "format": "quiz",
-    "couverture": "/uploads/quiz-portrait-couverture.jpg",
+    "couverture": "/uploads/quiz-portrait-couverture-v2.jpg",
     "bouton": "Faire le quiz",
     "lien": "/mon-portrait?from=cahiers"
   },

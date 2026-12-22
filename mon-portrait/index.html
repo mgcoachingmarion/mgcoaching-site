@@ -399,7 +399,7 @@ class Component extends DCLogic {
 
     // ------------------------------------------------------------------ Affichage
     const stage = $('qz-stage'), quiz = $('qz'), res = $('qz-res');
-    let etape = 0, dernier = null, commence = false;
+    let etape = 0, dernier = null, commence = false, muet = false;
     const TOTAL = SCREENS.length;
 
     const majProgression = () => {
@@ -447,7 +447,7 @@ class Component extends DCLogic {
         if (cle) { vb.querySelector('p').textContent = '« ' + VERBATIMS[cle] + ' »'; }
       };
       if (s.verbatims) {
-        vb = el('div', 'qz-vb'); vb.hidden = true; vb.appendChild(el('p')); vb.appendChild(el('span', '', 'Une coachée'));
+        vb = el('div', 'qz-vb'); vb.hidden = true; vb.appendChild(el('p')); vb.appendChild(el('span', '', 'Parole d\'une coachée'));
         stage.appendChild(vb);
       }
       stage.appendChild(el('p', 'qz-copine', s.copine));
@@ -460,8 +460,8 @@ class Component extends DCLogic {
       nav.appendChild(btnSuite); nav.appendChild(retour);
       stage.appendChild(nav);
       maj();
-      track('Portrait écran', { ecran: etape + 1 });
-      if (deplacer) { quiz.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); }
+      if (!muet) track('Portrait écran', { ecran: etape + 1 });
+      if (deplacer && !muet) { quiz.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); }
     };
 
     const termine = () => {
@@ -476,7 +476,25 @@ class Component extends DCLogic {
     };
 
     // Le quiz démarre dès l'arrivée sur la page : la mesure « début » se déclenche à la première réponse cochée
+    // Le pied de page ne doit pas bouger d'un écran à l'autre : on réserve la hauteur de l'écran le plus haut
+    const stabiliser = () => {
+      if (quiz.hidden) return;
+      const sauve = etape; muet = true; quiz.style.minHeight = '';
+      let max = 0;
+      for (let i = 0; i < TOTAL; i++) {
+        etape = i; afficher(false);
+        const vb = stage.querySelector('.qz-vb');
+        if (vb) { vb.hidden = false; vb.querySelector('p').textContent = '« ' + VERBATIMS.devperso + ' »'; }
+        max = Math.max(max, quiz.offsetHeight);
+      }
+      etape = sauve; afficher(false); muet = false;
+      quiz.style.minHeight = max + 'px';
+    };
     etape = 0; afficher(false);
+    let tRedim = null;
+    window.addEventListener('resize', () => { clearTimeout(tRedim); tRedim = setTimeout(stabiliser, 200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(stabiliser);
+    stabiliser();
     $('qz-again').addEventListener('click', () => {
       Object.keys(reponses).forEach(k => delete reponses[k]);
       document.querySelector('.hero').hidden = false; res.hidden = true; quiz.hidden = false; etape = 0;
