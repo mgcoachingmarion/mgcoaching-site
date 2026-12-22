@@ -12,7 +12,9 @@
   },
   // Identifiant de la liste « Newsletter » dans Brevo (#5). La clé API, elle, est un secret Cloudflare.
   "vars": {
-    "BREVO_NEWSLETTER_LIST_ID": 6
+    "BREVO_NEWSLETTER_LIST_ID": 6,
+    // Listes Brevo du quiz « Où en êtes-vous ? » (une par portrait). créées dans Brevo le 2026-12-22 (#8 à #11). Un 0 ferait répondre « configuration » à la route.
+    "BREVO_PORTRAIT_LISTS": { "gere-tout": 8, "passe-apres": 9, "ressent-tout": 10, "mouline": 11 }
   },
   // Limite les demandes de cahier à 5 par minute et par adresse IP
   "ratelimits": [

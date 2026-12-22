@@ -1,5 +1,14 @@
 [
   {
+    "id": "portrait",
+    "titre": "Découvrez votre portrait robot du moment : savoir où vous en êtes",
+    "description": "Un quiz de 5 minutes pour savoir où vous en êtes. Vous recevez ensuite votre portrait robot complet, un exercice à faire chez vous et la suite possible, par e-mail.",
+    "format": "quiz",
+    "couverture": "/uploads/quiz-portrait-couverture.jpg",
+    "bouton": "Faire le quiz",
+    "lien": "/mon-portrait?from=cahiers"
+  },
+  {
     "id": "7-freins",
     "titre": "Vous vous sentez bloquée, vous n'arrivez pas à avancer",
     "description": "Un cahier de 7 exercices concrets pour expérimenter des leviers d'action et vous permettre d'avancer sur un sujet phare pour vous.",

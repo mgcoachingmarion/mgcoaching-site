@@ -15,6 +15,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/cahiers') return cahiers(request, env);
+    if (url.pathname === '/api/portrait') return portrait(request, env);
     return env.ASSETS.fetch(request);
   }
 };
@@ -81,6 +82,83 @@ async function cahiers(request, env) {
     }
   } catch (e) {
     console.error('Brevo injoignable', e);
+    return reponse(500, { erreur: 'brevo' });
+  }
+  return reponse(200, { ok: true });
+}
+
+// Quiz « Où en êtes-vous ? » (page /mon-portrait) : POST /api/portrait
+// Reçoit l'e-mail, le portrait obtenu, l'offre conseillée et le consentement (jamais les réponses détaillées),
+// crée le contact dans la liste Brevo du portrait ; une automatisation Brevo par liste envoie le PDF puis les deux relances.
+// Listes : variable BREVO_PORTRAIT_LISTS de wrangler.jsonc (identifiant de portrait -> numéro de liste Brevo, 0 = pas encore créée).
+// Attributs Brevo à créer avant la mise en ligne : PORTRAIT (texte), OFFRE_CONSEILLEE (texte), QUIZ_DATE (date).
+const OFFRES = ['accalmie', 'recit', 'les-deux'];
+
+async function portrait(request, env) {
+  if (request.method !== 'POST') return reponse(405, { erreur: 'methode' });
+  if (request.headers.get('Origin') !== ORIGINE) return reponse(403, { erreur: 'origine' });
+
+  if (env.LIMITE_CAHIERS) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'inconnue';
+    const { success } = await env.LIMITE_CAHIERS.limit({ key: ip });
+    if (!success) return reponse(429, { erreur: 'trop-de-demandes' });
+  }
+
+  let corps;
+  try {
+    if (Number(request.headers.get('Content-Length') || 0) > 2000) throw new Error('trop long');
+    corps = await request.json();
+  } catch {
+    return reponse(400, { erreur: 'corps' });
+  }
+  const email = typeof corps.email === 'string' ? corps.email.trim().toLowerCase() : '';
+  if (corps.honeypot) return reponse(400, { erreur: 'honeypot' });
+  if (!EMAIL.test(email) || email.length > 254) return reponse(400, { erreur: 'email' });
+  if (corps.consent !== true) return reponse(400, { erreur: 'consentement' });
+  if (!OFFRES.includes(corps.offre)) return reponse(400, { erreur: 'offre' });
+
+  let listes = env.BREVO_PORTRAIT_LISTS;
+  if (typeof listes === 'string') { try { listes = JSON.parse(listes); } catch { listes = {}; } }
+  listes = listes || {};
+  if (typeof corps.portrait !== 'string' || !Object.prototype.hasOwnProperty.call(listes, corps.portrait)) return reponse(400, { erreur: 'portrait' });
+  const liste = Number(listes[corps.portrait]) || 0;
+  if (!env.BREVO_API_KEY || !liste) {
+    console.error('Configuration Brevo incomplète (portrait)', { portrait: corps.portrait, cle: !!env.BREVO_API_KEY, liste });
+    return reponse(500, { erreur: 'configuration' });
+  }
+
+  const attributs = { PORTRAIT: corps.portrait, OFFRE_CONSEILLEE: corps.offre, QUIZ_DATE: new Date().toISOString().slice(0, 10) };
+  const entetes = { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' };
+  try {
+    // Une adresse déjà désinscrite (liste d'exclusion Brevo) n'est pas réactivée automatiquement :
+    // Brevo ne lui enverrait rien, et la personne croirait que le cahier est parti.
+    const existant = await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email) + '?identifierType=email_id', { headers: entetes });
+    if (existant.ok) {
+      const fiche = await existant.json();
+      if (fiche.emailBlacklisted) return reponse(409, { erreur: 'desinscrit' });
+    } else if (existant.status !== 404) {
+      console.error('Brevo : lecture du contact impossible (portrait)', existant.status);
+      return reponse(500, { erreur: 'brevo' });
+    }
+    const brevo = await fetch('https://api.brevo.com/v3/contacts', {
+      method: 'POST',
+      headers: entetes,
+      body: JSON.stringify({ email, attributes: attributs, listIds: [liste], updateEnabled: true })
+    });
+    if (!brevo.ok) {
+      console.error('Brevo a refusé la demande (portrait)', brevo.status, await brevo.text());
+      return reponse(500, { erreur: 'brevo' });
+    }
+    // Si la personne refait le quiz et obtient un autre portrait, on la retire des autres listes portrait
+    // pour qu'elle ne reçoive pas deux séries d'e-mails. Sans importance si cela échoue.
+    const autres = Object.entries(listes).filter(([cle, id]) => cle !== corps.portrait && Number(id) > 0).map(([, id]) => Number(id));
+    if (autres.length) {
+      await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email) + '?identifierType=email_id', {
+        method: 'PUT', headers: entetes, body: JSON.stringify({ unlinkListIds: autres })
+      }).catch(() => {});
+    }
+  } catch (e) {
+    console.error('Brevo injoignable (portrait)', e);
     return reponse(500, { erreur: 'brevo' });
   }
   return reponse(200, { ok: true });

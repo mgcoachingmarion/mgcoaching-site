@@ -311,7 +311,7 @@ class Component extends DCLogic {
     const titre = document.getElementById('cdlg-titre');
     if (!grid || !dlg) return;
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-    const FORMATS = { pdf: 'PDF', video: 'Vidéo' };
+    const FORMATS = { pdf: 'PDF', video: 'Vidéo', quiz: 'Quiz' };
 
     let liste = [];
     try {
@@ -338,11 +338,17 @@ class Component extends DCLogic {
       body.appendChild(el('span', 'cahier-badge', FORMATS[c.format] || c.format));
       body.appendChild(el('h2', c.couverture ? 'sr-only' : '', c.titre)); // le titre est déjà sur la couverture : masqué à l'écran, gardé pour les lecteurs d'écran
       body.appendChild(el('p', '', c.description));
-      const b = el('button', 'btn btn-primary', c.bouton || 'Recevoir le cahier');
-      b.type = 'button';
-      b.setAttribute('data-umami-event', 'Cahier ouvert');
-      b.setAttribute('data-umami-event-cahier', c.id);
-      b.addEventListener('click', () => ouvrir(c, b));
+      let b;
+      if (c.lien) { // ressource qui renvoie vers une page (ex. le quiz) au lieu d'ouvrir le pop-up e-mail
+        b = el('a', 'btn btn-primary', c.bouton || 'Voir'); b.href = c.lien; b.style.textDecoration = 'none';
+        b.setAttribute('data-umami-event', 'Portrait entrée'); b.setAttribute('data-umami-event-source', 'cahiers');
+      } else {
+        b = el('button', 'btn btn-primary', c.bouton || 'Recevoir le cahier');
+        b.type = 'button';
+        b.setAttribute('data-umami-event', 'Cahier ouvert');
+        b.setAttribute('data-umami-event-cahier', c.id);
+        b.addEventListener('click', () => ouvrir(c, b));
+      }
       body.appendChild(b);
       carte.appendChild(cover); carte.appendChild(body);
       grid.appendChild(carte);
