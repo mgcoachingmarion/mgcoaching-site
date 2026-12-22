@@ -141,7 +141,8 @@
 
   /* Écran résultat */
   .qz-res{max-width:640px}
-  main{padding-bottom:72px}
+  div:has(>main){display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
+  main{padding-bottom:72px;flex:1 0 auto}
   .qz-res:not([hidden]){margin-top:var(--space-8)}
   .qz-card{padding:clamp(24px,5vw,40px);border-radius:10px;background:#a1473e;color:#fbeedb}
   .qz-card-eb{margin:0 0 var(--space-3);font-family:'Prata',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f6c391;text-align:left}
