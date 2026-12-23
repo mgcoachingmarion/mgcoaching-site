@@ -318,13 +318,15 @@ class Component extends DCLogic {
     // ajouter ou retirer une option ne fausse donc pas le calcul.
     // ------------------------------------------------------------------
     const SCREENS = [
-      { id: 'q1a', p: 1, o: 1, titre: 'En ce moment, je me sens…', copine: 'Beaucoup de femmes me disent qu\'elles sont fatiguées de faire semblant que ça va.', opts: [
-        ['stressée', 'S C R'], ['angoissée', 'S C R'], ['en colère', 'S I R'], ['triste', 'S'], ['sur le qui-vive, toujours en alerte', 'C S R'],
-        ['à fleur de peau', 'S R'], ['comme coupée de mes émotions', 'I S'], ['toujours avec des hauts très hauts et des bas très bas', 'R']] },
-      { id: 'q1b', p: 1, o: 1, titre: 'Et dans ma tête, dans ma vie, je me sens…', copine: 'Souvent, on ne voit pas à quel point on porte, jusqu\'à ce que le corps le dise.', opts: [
-        ['nulle, pas à la hauteur', 'I D Sc'], ['peu confiante', 'D I Sc'], ['débordée', 'I D'], ['épuisée de tout porter', 'D I Sc'],
-        ['coupable dès que je me repose ou que je dis non', 'D I Sc'], ['le cerveau qui tourne en boucle', 'C'], ['incapable d\'avancer, comme bloquée dans ma vie', 'Sc'],
-        ['j\'ai l\'impression de passer après tout le monde', 'D Sc'], ['je donne beaucoup et je reçois peu', 'D']] },
+      { id: 'q1a', p: 1, o: 1, titre: 'En ce moment, je me sens…', copine: 'Tu peux cocher des choses qui vont bien et d\'autres qui coincent : tout compte.', opts: [
+        ['plutôt bien, avec de l\'énergie', ''], ['sereine, en paix avec ce que je vis', ''], ['stressée', 'S C R'], ['angoissée', 'S C R'], ['en colère', 'S I R'], ['triste', 'S'],
+        ['sur le qui-vive, toujours en alerte', 'C S R'], ['à fleur de peau', 'S R'], ['comme coupée de mes émotions', 'I S'], ['toujours avec des hauts très hauts et des bas très bas', 'R']] },
+      { id: 'q1b', p: 1, o: 1, titre: 'Dans ma vie…', copine: 'Ce qui nous fait déborder est souvent le revers de nos qualités.', opts: [
+        ['j\'aime prendre soin des autres', 'D'], ['je doute parfois de ma valeur', 'I D Sc'],
+        ['je fais attention aux détails', 'I'], ['je porte beaucoup de choses, parfois sans le dire', 'D I Sc'],
+        ['je vis mes émotions avec intensité', 'S'], ['j\'ai parfois du mal à me reposer sans culpabiliser', 'D I Sc'],
+        ['je réfléchis beaucoup, à tout', 'C'], ['j\'ai du mal à demander de l\'aide', 'I D Sc'],
+        ['j\'ai l\'impression de donner plus que je ne reçois', 'D'], ['je me sens parfois bloquée, sans réussir à avancer', 'Sc']] },
       { id: 'q2', p: 1, o: 1, titre: 'Quand ça monte ou que ça tourne mal, je…', copine: 'Dans ces moments-là, on refait souvent la même chose.', opts: [
         ['me dis « il faut », « je dois », et j\'enchaîne comme un robot', 'I'], ['prends sur moi, je gère toute seule', 'I Sc'],
         ['pense aux autres avant moi, je suis la dernière de ma to-do', 'D'], ['veux aider, sauver, je prends en charge les émotions des autres', 'D Sc'],
