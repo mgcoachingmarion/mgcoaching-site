@@ -10,10 +10,10 @@
   },
   {
     "id": "7-freins",
-    "titre": "Vous vous sentez bloquée, vous n'arrivez pas à avancer",
-    "description": "Un cahier de 7 exercices concrets pour expérimenter des leviers d'action et vous permettre d'avancer sur un sujet phare pour vous.",
+    "titre": "7 outils pour enclencher le changement",
+    "description": "Un cahier de 10 pages : un exercice par jour, pendant 7 jours, pour lever vos freins et passer à l'action sur un sujet qui compte pour vous.",
     "format": "pdf",
-    "couverture": "/uploads/cahier-7-freins-couverture-v2.jpg",
+    "couverture": "/uploads/cahier-7-outils-couverture.jpg",
     "bouton": "Recevoir le cahier",
     "brevoListId": 7
   }
