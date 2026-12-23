@@ -335,7 +335,7 @@ class Component extends DCLogic {
         cover.appendChild(t);
       }
       const body = el('div', 'cahier-body');
-      body.appendChild(el('span', 'cahier-badge', FORMATS[c.format] || c.format));
+      body.appendChild(el('span', 'cahier-badge', String(c.format).split('+').map(f => FORMATS[f.trim()] || f.trim()).join(' + ')));
       body.appendChild(el('h2', c.couverture ? 'sr-only' : '', c.titre)); // le titre est déjà sur la couverture : masqué à l'écran, gardé pour les lecteurs d'écran
       body.appendChild(el('p', '', c.description));
       let b;
