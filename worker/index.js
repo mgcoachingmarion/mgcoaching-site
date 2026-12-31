@@ -12,13 +12,34 @@ const ORIGINE = 'https://mgcoaching.io';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/cahiers') return cahiers(request, env);
-    if (url.pathname === '/api/portrait') return portrait(request, env);
+    if (url.pathname === '/api/cahiers') return cahiers(request, env, ctx);
+    if (url.pathname === '/api/portrait') return portrait(request, env, ctx);
     return env.ASSETS.fetch(request);
   }
 };
+
+// E-mail d'alerte à Marion, envoyé par Brevo à l'adresse NOTIFICATION_EMAIL de wrangler.jsonc (vide = pas d'alerte).
+// Il part après la réponse au visiteur (ctx.waitUntil) et un échec est seulement noté dans les logs.
+async function notifier(env, sujet, lignes) {
+  if (!env.NOTIFICATION_EMAIL) return;
+  try {
+    const envoi = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'Site MG.Coaching', email: 'contact@mgcoaching.io' },
+        to: [{ email: env.NOTIFICATION_EMAIL }],
+        subject: sujet,
+        textContent: lignes.join('\n')
+      })
+    });
+    if (!envoi.ok) console.error('Alerte non envoyée', envoi.status, await envoi.text());
+  } catch (e) {
+    console.error('Alerte non envoyée', e);
+  }
+}
 
 function reponse(status, donnees) {
   return new Response(JSON.stringify(donnees), {
@@ -27,7 +48,7 @@ function reponse(status, donnees) {
   });
 }
 
-async function cahiers(request, env) {
+async function cahiers(request, env, ctx) {
   if (request.method !== 'POST') return reponse(405, { erreur: 'methode' });
   // Seul le site lui-même peut appeler la route (pas d'en-tête CORS : les autres origines sont refusées)
   if (request.headers.get('Origin') !== ORIGINE) return reponse(403, { erreur: 'origine' });
@@ -84,6 +105,11 @@ async function cahiers(request, env) {
     console.error('Brevo injoignable', e);
     return reponse(500, { erreur: 'brevo' });
   }
+  ctx.waitUntil(notifier(env, 'Nouvelle demande : ' + ressource.titre, [
+    'Ressource : ' + ressource.titre,
+    'E-mail : ' + email,
+    'Case newsletter : ' + (newsletter ? 'cochée' : 'non cochée')
+  ]));
   return reponse(200, { ok: true });
 }
 
@@ -94,7 +120,7 @@ async function cahiers(request, env) {
 // Attributs Brevo à créer avant la mise en ligne : PORTRAIT (texte), OFFRE_CONSEILLEE (texte), QUIZ_DATE (date).
 const OFFRES = ['accalmie', 'recit', 'les-deux'];
 
-async function portrait(request, env) {
+async function portrait(request, env, ctx) {
   if (request.method !== 'POST') return reponse(405, { erreur: 'methode' });
   if (request.headers.get('Origin') !== ORIGINE) return reponse(403, { erreur: 'origine' });
 
@@ -161,5 +187,11 @@ async function portrait(request, env) {
     console.error('Brevo injoignable (portrait)', e);
     return reponse(500, { erreur: 'brevo' });
   }
+  ctx.waitUntil(notifier(env, 'Nouveau quiz : portrait ' + corps.portrait, [
+    'Quiz « Où en êtes-vous ? »',
+    'E-mail : ' + email,
+    'Portrait : ' + corps.portrait,
+    'Offre conseillée : ' + corps.offre
+  ]));
   return reponse(200, { ok: true });
 }
